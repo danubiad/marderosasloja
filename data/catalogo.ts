@@ -4119,7 +4119,7 @@ export const catalogo: Produto[] = [
     categorias: ["Camisolas"],
     preco: 44.90,
     novidade: true,
-    fotos: ["/produtos/camisola-kaily/1.webp","/produtos/camisola-kaily/2.webp","/produtos/camisola-kaily/3.webp","/produtos/camisola-kaily/4.webp"],
+    fotos: ["/produtos/camisola-kaily/5.webp","/produtos/camisola-kaily/6.webp","/produtos/camisola-kaily/7.webp","/produtos/camisola-kaily/8.webp","/produtos/camisola-kaily/9.webp","/produtos/camisola-kaily/10.webp","/produtos/camisola-kaily/11.webp","/produtos/camisola-kaily/1.webp","/produtos/camisola-kaily/2.webp","/produtos/camisola-kaily/3.webp","/produtos/camisola-kaily/4.webp"],
     cores: [
       { nome: "Vermelho", hex: "#cc0728", foto: "/produtos/camisola-kaily/1.webp", amostra: "/produtos/amostras/camisola-kaily-vermelho.webp" },
       { nome: "Preto com Dourado", hex: "#322e36", foto: "/produtos/camisola-kaily/2.webp", amostra: "/produtos/amostras/camisola-kaily-preto.webp" },

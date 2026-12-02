@@ -429,5 +429,11 @@ export const videosPorProduto: Record<string, Video[]> = {
       "src": "/videos/conjunto-tule-bordado-sem-bojo/1.mp4",
       "capa": "/videos/conjunto-tule-bordado-sem-bojo/1.webp"
     }
+  ],
+  "camisola-kaily": [
+    {
+      "src": "/videos/camisola-kaily/1.mp4",
+      "capa": "/videos/camisola-kaily/1.webp"
+    }
   ]
 };
