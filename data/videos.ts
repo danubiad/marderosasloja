@@ -423,5 +423,11 @@ export const videosPorProduto: Record<string, Video[]> = {
       "src": "/videos/conjunto-ysla/4.mp4",
       "capa": "/videos/conjunto-ysla/4.webp"
     }
+  ],
+  "conjunto-tule-bordado-sem-bojo": [
+    {
+      "src": "/videos/conjunto-tule-bordado-sem-bojo/1.mp4",
+      "capa": "/videos/conjunto-tule-bordado-sem-bojo/1.webp"
+    }
   ]
 };

@@ -4448,4 +4448,21 @@ export const catalogo: Produto[] = [
     tamanhos: TAMANHOS_PADRAO,
     criadoEm: "2026-12-01",
   },
+  {
+    id: "217",
+    slug: "conjunto-tule-bordado-sem-bojo",
+    referencia: "MR-217",
+    nome: "Conjunto Tule Bordado Sem Bojo",
+    descricao: "Conjunto sem bojo com sutiã de tule bordado + calcinha de cós alto com bordado na frente.",
+    categorias: ["Conjuntos"],
+    preco: 46.90,
+    novidade: true,
+    fotos: ["/produtos/conjunto-tule-bordado-sem-bojo/1.webp","/produtos/conjunto-tule-bordado-sem-bojo/2.webp","/produtos/conjunto-tule-bordado-sem-bojo/3.webp","/produtos/conjunto-tule-bordado-sem-bojo/4.webp","/produtos/conjunto-tule-bordado-sem-bojo/5.webp","/produtos/conjunto-tule-bordado-sem-bojo/6.webp"],
+    cores: [
+      { nome: "Preto", hex: "#362823", foto: "/produtos/conjunto-tule-bordado-sem-bojo/2.webp", amostra: "/produtos/amostras/conjunto-tule-bordado-sem-bojo-preto.webp" },
+      { nome: "Vermelho", hex: "#b0192b", foto: "/produtos/conjunto-tule-bordado-sem-bojo/5.webp", amostra: "/produtos/amostras/conjunto-tule-bordado-sem-bojo-vermelho.webp" },
+    ],
+    tamanhos: TAMANHOS_PADRAO,
+    criadoEm: "2026-12-01",
+  },
 ];
