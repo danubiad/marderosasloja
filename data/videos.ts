@@ -399,5 +399,29 @@ export const videosPorProduto: Record<string, Video[]> = {
       "src": "/videos/conjunto-mia/8.mp4",
       "capa": "/videos/conjunto-mia/8.webp"
     }
+  ],
+  "conjunto-kamy": [
+    {
+      "src": "/videos/conjunto-kamy/1.mp4",
+      "capa": "/videos/conjunto-kamy/1.webp"
+    }
+  ],
+  "conjunto-ysla": [
+    {
+      "src": "/videos/conjunto-ysla/1.mp4",
+      "capa": "/videos/conjunto-ysla/1.webp"
+    },
+    {
+      "src": "/videos/conjunto-ysla/2.mp4",
+      "capa": "/videos/conjunto-ysla/2.webp"
+    },
+    {
+      "src": "/videos/conjunto-ysla/3.mp4",
+      "capa": "/videos/conjunto-ysla/3.webp"
+    },
+    {
+      "src": "/videos/conjunto-ysla/4.mp4",
+      "capa": "/videos/conjunto-ysla/4.webp"
+    }
   ]
 };
