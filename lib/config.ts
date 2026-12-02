@@ -46,12 +46,14 @@ export const perfil = {
   visitas: 1170493,
 };
 
-/** Banners do topo em vídeo (desde 13/11/2026): vídeo + capa + produto para onde o banner leva. */
-export const banners = [
-  { video: "/banners/kit-3-pecas-fim-de-ano-amarelo.mp4", capa: "/banners/kit-3-pecas-fim-de-ano-amarelo.webp", produto: "kit-3-pecas-fim-de-ano", alt: "Kit 3 Peças Fim de Ano amarelo" },
-  { video: "/banners/conjunto-decote-profundo-preto.mp4", capa: "/banners/conjunto-decote-profundo-preto.webp", produto: "conjunto-decote-profundo", alt: "Conjunto Decote Profundo preto" },
-  { video: "/banners/conjunto-correntes-chocolate.mp4", capa: "/banners/conjunto-correntes-chocolate.webp", produto: "conjunto-correntes", alt: "Conjunto Correntes chocolate" },
-  { video: "/banners/conjunto-melinda-roxo.mp4", capa: "/banners/conjunto-melinda-roxo.webp", produto: "conjunto-melinda", alt: "Conjunto Melinda roxo" },
+/**
+ * Banners do topo: foto (`capa`, 4:5) + produto para onde o banner leva. Com `video`, toca o vídeo (sem som) e a foto vira a capa.
+ * Desde 01/12/2026 só fotos (pedido da dona; os vídeos de 13/11 saíram).
+ */
+export const banners: { capa: string; produto: string; alt: string; video?: string }[] = [
+  { capa: "/banners/camisola-kaily-vermelho.webp", produto: "camisola-kaily", alt: "Camisola Kaily vermelha" },
+  { capa: "/banners/camisola-kiria-preto.webp", produto: "camisola-kiria", alt: "Camisola Kíria preta" },
+  { capa: "/banners/conjunto-kaily-branco.webp", produto: "conjunto-kaily", alt: "Conjunto Kaily branco" },
 ];
 
 /** Grupo de clientes no WhatsApp: convite embaixo dos banners (só no catálogo da loja). */

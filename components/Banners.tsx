@@ -7,8 +7,8 @@ import { useLoja } from "@/lib/loja";
 import { banners, grupoClientes } from "@/lib/config";
 
 /**
- * Banners do topo em vídeo (sem som). No celular é um carrossel: quando o vídeo acaba, passa para o próximo.
- * No computador os vídeos aparecem lado a lado. Só toca o vídeo que está na tela.
+ * Banners do topo, em foto ou vídeo (sem som). No celular é um carrossel: a foto passa para a próxima depois de 5 segundos
+ * e o vídeo, quando acaba. No computador aparecem lado a lado. Só toca o vídeo que está na tela.
  * Embaixo, o convite para o grupo de clientes no WhatsApp (só no catálogo da loja, não no das revendedoras).
  */
 export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
@@ -32,6 +32,17 @@ export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
     el.querySelectorAll("video").forEach((v) => observer.observe(v));
     return () => observer.disconnect();
   }, []);
+
+  // Banner de foto: passa para o próximo depois de 5 segundos (o de vídeo passa quando o vídeo acaba)
+  useEffect(() => {
+    if (banners[atual]?.video) return;
+    const id = setTimeout(() => {
+      const el = trilho.current;
+      if (!el || el.scrollWidth <= el.clientWidth + 1) return;
+      el.scrollTo({ left: ((atual + 1) % banners.length) * el.clientWidth, behavior: "smooth" });
+    }, 5000);
+    return () => clearTimeout(id);
+  }, [atual]);
 
   function acabou(v: HTMLVideoElement, i: number) {
     const el = trilho.current;
@@ -59,28 +70,38 @@ export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
         >
           {banners.map((b, i) => (
             <Link
-              key={b.video}
+              key={b.capa}
               href={`${base}/produto/${b.produto}`}
               aria-label={b.alt}
               className="relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden md:w-auto md:flex-1 md:rounded-lg"
             >
-              <video
-                src={b.video}
-                poster={b.capa}
-                muted
-                playsInline
-                autoPlay={i === 0}
-                preload={i === 0 ? "auto" : "metadata"}
-                onEnded={(e) => acabou(e.currentTarget, i)}
-                className="absolute inset-0 h-full w-full object-cover"
-              />
+              {b.video ? (
+                <video
+                  src={b.video}
+                  poster={b.capa}
+                  muted
+                  playsInline
+                  autoPlay={i === 0}
+                  preload={i === 0 ? "auto" : "metadata"}
+                  onEnded={(e) => acabou(e.currentTarget, i)}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={b.capa}
+                  alt={b.alt}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              )}
             </Link>
           ))}
         </div>
         <div className="absolute inset-x-0 bottom-3 flex justify-center gap-2 md:hidden">
           {banners.map((b, i) => (
             <span
-              key={b.video}
+              key={b.capa}
               className={`size-2.5 rounded-full border border-white ${i === atual ? "bg-dourado-escuro" : "bg-white/70"}`}
             />
           ))}
