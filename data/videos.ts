@@ -435,5 +435,19 @@ export const videosPorProduto: Record<string, Video[]> = {
       "src": "/videos/camisola-kaily/1.mp4",
       "capa": "/videos/camisola-kaily/1.webp"
     }
+  ],
+  "cropet-fio-regulavel": [
+    {
+      "src": "/videos/cropet-fio-regulavel/1.mp4",
+      "capa": "/videos/cropet-fio-regulavel/1.webp"
+    },
+    {
+      "src": "/videos/cropet-fio-regulavel/2.mp4",
+      "capa": "/videos/cropet-fio-regulavel/2.webp"
+    },
+    {
+      "src": "/videos/cropet-fio-regulavel/3.mp4",
+      "capa": "/videos/cropet-fio-regulavel/3.webp"
+    }
   ]
 };
