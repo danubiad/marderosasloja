@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { acrescentarItem, alterarQuantidade, substituirItem } from "@/lib/conferencia";
 import { loja } from "@/lib/config";
-import { somenteDigitos } from "@/lib/format";
+import { AVISO_CELULAR, celularValido, normalizarCelular } from "@/lib/format";
 import { kv } from "@/lib/kv";
 import { dentroDoLimite } from "@/lib/limite";
 import { MARGEM_MAXIMA } from "@/lib/margem";
@@ -32,13 +32,13 @@ function lerMargem(valor: FormDataEntryValue | null) {
 
 export async function cadastrar(_estado: string, formData: FormData): Promise<string> {
   const nome = String(formData.get("nome") ?? "").trim().slice(0, 60);
-  const whatsapp = somenteDigitos(String(formData.get("whatsapp") ?? "")).slice(0, 11);
+  const whatsapp = normalizarCelular(String(formData.get("whatsapp") ?? ""));
   const usuario = String(formData.get("usuario") ?? "").trim().toLowerCase();
   const senha = String(formData.get("senha") ?? "");
   const margem = lerMargem(formData.get("margem"));
 
   if (nome.length < 3) return "Informe seu nome.";
-  if (whatsapp.length < 10) return "Informe seu WhatsApp com DDD.";
+  if (!celularValido(whatsapp)) return AVISO_CELULAR;
   if (!usuarioValido(usuario)) return "Endereço do catálogo inválido: use de 3 a 30 letras minúsculas, números ou hífen.";
   if (senha.length < SENHA_MINIMA) return `A senha precisa ter pelo menos ${SENHA_MINIMA} caracteres.`;
   if (margem === null) return `A margem precisa ser entre 0% e ${MARGEM_MAXIMA}%.`;
@@ -62,7 +62,7 @@ export async function cadastrar(_estado: string, formData: FormData): Promise<st
 
 export async function entrar(_estado: string, formData: FormData): Promise<string> {
   if (!(await dentroDoLimite("loginRevendedora"))) return "Muitas tentativas. Aguarde 15 minutos e tente de novo.";
-  const whatsapp = somenteDigitos(String(formData.get("whatsapp") ?? ""));
+  const whatsapp = normalizarCelular(String(formData.get("whatsapp") ?? ""));
   const senha = String(formData.get("senha") ?? "");
   const usuario = await kv.get<string>(`revendedora-whatsapp:${whatsapp}`);
   const r = usuario ? await buscarRevendedora(usuario) : null;
@@ -82,7 +82,7 @@ export async function sairRevendedora() {
 
 /** "Esqueci minha senha": avisa a loja, que manda o link de nova senha pelo WhatsApp. */
 export async function pedirNovaSenha(_estado: string, formData: FormData): Promise<string> {
-  const whatsapp = somenteDigitos(String(formData.get("whatsapp") ?? ""));
+  const whatsapp = normalizarCelular(String(formData.get("whatsapp") ?? ""));
   if (whatsapp.length < 10) return "Informe seu WhatsApp com DDD.";
   if (!(await dentroDoLimite("senhaRevendedora"))) return "Muitos pedidos seguidos. Aguarde uma hora e tente de novo.";
   const usuario = await kv.get<string>(`revendedora-whatsapp:${whatsapp}`);

@@ -46,7 +46,7 @@ function Telefone({ name }: { name: string }) {
       onChange={(e) => setValor(formatarTelefone(e.target.value))}
       placeholder="Seu WhatsApp com DDD"
       inputMode="tel"
-      autoComplete="tel"
+      autoComplete="off"
       required
       className={campo}
     />

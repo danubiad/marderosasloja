@@ -15,6 +15,8 @@ import {
   formatarDocumento,
   formatarPreco,
   formatarTelefone,
+  celularValido,
+  AVISO_CELULAR,
   somenteDigitos,
 } from "@/lib/format";
 import { useLoja } from "@/lib/loja";
@@ -119,7 +121,7 @@ export function TelaFinalizar({ disponibilidade }: { disponibilidade: Disponibil
       const temDocumento = somenteDigitos(dados.documento).length > 0;
       if ((!revendedora || temDocumento) && !documentoValido(dados.documento)) return setErro("CPF ou CNPJ inválido.");
       if (dados.nome.trim().length < 3) return setErro("Informe seu nome completo.");
-      if (somenteDigitos(dados.telefone).length < 10) return setErro("Informe um WhatsApp com DDD.");
+      if (!celularValido(dados.telefone)) return setErro(AVISO_CELULAR);
       setEtapa("endereco");
     } else if (etapa === "endereco") {
       if (somenteDigitos(dados.cep).length !== 8) return setErro("CEP inválido.");
@@ -223,7 +225,7 @@ export function TelaFinalizar({ disponibilidade }: { disponibilidade: Disponibil
                 className={campo}
                 inputMode="tel"
                 placeholder="WhatsApp com DDD"
-                autoComplete="tel"
+                autoComplete="off"
                 value={dados.telefone}
                 onChange={(e) => atualizar("telefone", formatarTelefone(e.target.value))}
               />

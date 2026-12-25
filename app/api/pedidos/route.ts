@@ -6,7 +6,7 @@ import { disponivel } from "@/lib/disponibilidade";
 import { buscarDisponibilidade } from "@/lib/estoque";
 import { registrarPedidoDaCliente } from "@/lib/clientes";
 import { atingiuMinimo } from "@/lib/config";
-import { documentoValido, somenteDigitos } from "@/lib/format";
+import { AVISO_CELULAR, celularValido, documentoValido, normalizarCelular, somenteDigitos } from "@/lib/format";
 import { dentroDoLimite } from "@/lib/limite";
 import { proximoNumero, salvarPedido, type Pedido } from "@/lib/pedidos";
 import { buscarRevendedoraAtiva } from "@/lib/revendedoras";
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   const cliente = (corpo.cliente ?? {}) as Record<string, unknown>;
   const documento = somenteDigitos(texto(cliente.documento));
   const nome = texto(cliente.nome);
-  const telefone = somenteDigitos(texto(cliente.telefone));
+  const telefone = normalizarCelular(texto(cliente.telefone));
   const endereco = {
     cep: somenteDigitos(texto(cliente.cep)),
     logradouro: texto(cliente.logradouro),
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
   // No catálogo da revendedora o CPF é opcional (cliente final)
   if (revendedora ? documento && !documentoValido(documento) : !documentoValido(documento))
     return Response.json({ erro: "CPF ou CNPJ inválido." }, { status: 400 });
-  if (nome.length < 3 || telefone.length < 10) return Response.json({ erro: "Dados de contato incompletos." }, { status: 400 });
+  if (nome.length < 3 || !celularValido(telefone)) return Response.json({ erro: nome.length < 3 ? "Dados de contato incompletos." : AVISO_CELULAR }, { status: 400 });
   if (endereco.cep.length !== 8 || !endereco.logradouro || !endereco.numero || !endereco.cidade || !endereco.uf)
     return Response.json({ erro: "Endereço incompleto." }, { status: 400 });
 

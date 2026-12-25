@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { juntarItens, type Grade, type Itens } from "@/lib/calculo";
-import { formatarTelefone, somenteDigitos } from "@/lib/format";
+import { AVISO_CELULAR, celularValido, formatarTelefone, normalizarCelular, somenteDigitos } from "@/lib/format";
 
 type Identidade = { nome: string; telefone: string };
 
@@ -183,8 +183,8 @@ function ModalIdentificacao({ onConfirmar, onCancelar }: { onConfirmar: (d: Iden
   function enviar(e: React.FormEvent) {
     e.preventDefault();
     if (nome.trim().length < 2) return setErro("Informe seu nome.");
-    if (somenteDigitos(telefone).length < 10) return setErro("Informe seu WhatsApp com DDD.");
-    onConfirmar({ nome: nome.trim(), telefone });
+    if (!celularValido(telefone)) return setErro(AVISO_CELULAR);
+    onConfirmar({ nome: nome.trim(), telefone: normalizarCelular(telefone) });
   }
 
   return (
@@ -212,7 +212,7 @@ function ModalIdentificacao({ onConfirmar, onCancelar }: { onConfirmar: (d: Iden
           onChange={(e) => setTelefone(formatarTelefone(e.target.value))}
           placeholder="WhatsApp com DDD"
           inputMode="tel"
-          autoComplete="tel"
+          autoComplete="off"
           className="mt-3 w-full rounded-md border border-linha px-4 py-3 text-lg outline-none focus:border-dourado"
         />
         {erro && <p className="mt-2 text-sm text-promo">{erro}</p>}

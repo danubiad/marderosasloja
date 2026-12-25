@@ -1,7 +1,7 @@
 import { calcularResumo, juntarItens, type Itens } from "@/lib/calculo";
 import { buscarCarrinhoAberto, registrarAtividade } from "@/lib/clientes";
 import { buscarDisponibilidade } from "@/lib/estoque";
-import { somenteDigitos } from "@/lib/format";
+import { celularValido, normalizarCelular } from "@/lib/format";
 import { dentroDoLimite } from "@/lib/limite";
 import { buscarRevendedoraAtiva } from "@/lib/revendedoras";
 
@@ -17,9 +17,9 @@ export async function POST(request: Request) {
     return Response.json({ erro: "Dados inválidos." }, { status: 400 });
   }
 
-  const telefone = somenteDigitos(String(corpo.telefone ?? "")).slice(0, 11);
+  const telefone = normalizarCelular(String(corpo.telefone ?? ""));
   const nome = String(corpo.nome ?? "").trim().slice(0, 80);
-  if (telefone.length < 10 || nome.length < 2) return Response.json({ erro: "Dados inválidos." }, { status: 400 });
+  if (!celularValido(telefone) || nome.length < 2) return Response.json({ erro: "Dados inválidos." }, { status: 400 });
 
   let revendedora: Awaited<ReturnType<typeof buscarRevendedoraAtiva>> = null;
   if (typeof corpo.revendedora === "string" && corpo.revendedora) {
