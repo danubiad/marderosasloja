@@ -85,6 +85,7 @@ export async function POST(request: Request) {
   const resumo = calcularResumo(itens, {
     codigoCupom: texto(corpo.cupom, 40),
     entregaId: texto(corpo.entregaId, 40),
+    uf: endereco.uf,
     revendedora: revendedora ? { margem: revendedora.margem } : undefined,
     disponibilidade: d,
   });

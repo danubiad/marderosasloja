@@ -64,7 +64,17 @@ export type FormaEntrega = {
   titulo: string;
   descricao: string[];
   valor: number;
+  /** O valor sai da tabela freteJTPorUF pelo estado do endereço (+ acréscimo) */
+  porEstado?: boolean;
 };
+
+/** Custo médio do frete por estado (tabela da loja, 25/12/2026). A JT Express cobra este valor + acrescimoJT. */
+export const freteJTPorUF: Record<string, number> = {
+  AC: 55.34, AL: 34.13, AP: 54.4, AM: 54.71, BA: 28.11, CE: 28.33, DF: 19.84, ES: 31.13, GO: 21.91,
+  MA: 22.76, MT: 28.85, MS: 28.34, MG: 26.0, PA: 49.88, PB: 48.62, PR: 30.95, PE: 34.17, PI: 22.89,
+  RJ: 31.12, RN: 107.0, RS: 43.72, RO: 55.67, RR: 54.1, SC: 14.15, SP: 23.21, SE: 33.76, TO: 43.53,
+};
+export const acrescimoJT = 10;
 
 export const formasEntrega: FormaEntrega[] = [
   {
@@ -81,6 +91,13 @@ export const formasEntrega: FormaEntrega[] = [
     titulo: "A combinar pelos Correios ou Transportadora",
     descricao: ["Após separar o pedido, fazemos a cotação real do frete."],
     valor: 0,
+  },
+  {
+    id: "jt",
+    titulo: "Transportadora JT Express",
+    descricao: ["Valor do frete para o estado do seu endereço."],
+    valor: 0,
+    porEstado: true,
   },
 ];
 

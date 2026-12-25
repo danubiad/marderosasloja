@@ -1,5 +1,5 @@
 import { buscarProduto, precoDoTamanho, valorDaGrade, type Produto } from "@/data/produtos";
-import { buscarCupom, formasEntrega, formasEntregaRevendedora } from "@/lib/config";
+import { acrescimoJT, buscarCupom, formasEntrega, formasEntregaRevendedora, freteJTPorUF } from "@/lib/config";
 import { aplicarPreco, type Disponibilidade } from "@/lib/disponibilidade";
 import { formatarPreco } from "@/lib/format";
 import { precoComMargem } from "@/lib/margem";
@@ -43,14 +43,23 @@ export type LinhaResumo = {
 export type OpcoesResumo = {
   codigoCupom?: string;
   entregaId?: string;
+  /** Estado (UF) do endereço: dá o valor da JT Express */
+  uf?: string;
   /** Catálogo de revendedora: aplica a margem, sem cupom e com entrega combinada */
   revendedora?: { margem: number };
   /** Aba Produtos do painel: usa o preço editado lá */
   disponibilidade?: Disponibilidade;
 };
 
-export function entregasDisponiveis(revendedora?: boolean) {
-  return revendedora ? formasEntregaRevendedora : formasEntrega;
+/** Formas de entrega com o valor certo. A JT Express só aparece com um estado válido no endereço. */
+export function entregasDisponiveis(revendedora?: boolean, uf?: string) {
+  if (revendedora) return formasEntregaRevendedora;
+  const custo = freteJTPorUF[(uf || "").trim().toUpperCase()];
+  return formasEntrega.flatMap((f) => {
+    if (!f.porEstado) return [f];
+    if (custo === undefined) return [];
+    return [{ ...f, valor: Math.round((custo + acrescimoJT) * 100) / 100, descricao: [`Frete para ${(uf || "").toUpperCase()}.`, ...f.descricao.slice(1)] }];
+  });
 }
 
 export function calcularResumo(itens: Itens, opcoes: OpcoesResumo = {}) {
@@ -96,7 +105,7 @@ export function calcularResumo(itens: Itens, opcoes: OpcoesResumo = {}) {
   const totalAtacado = linhas.reduce((acc, l) => acc + l.subtotalAtacado, 0);
   const cupom = opcoes.codigoCupom && !opcoes.revendedora ? buscarCupom(opcoes.codigoCupom) : undefined;
   const desconto = cupom ? Math.round(subtotal * cupom.percentual) / 100 : 0;
-  const entrega = entregasDisponiveis(Boolean(opcoes.revendedora)).find((f) => f.id === opcoes.entregaId);
+  const entrega = entregasDisponiveis(Boolean(opcoes.revendedora), opcoes.uf).find((f) => f.id === opcoes.entregaId);
   const frete = entrega?.valor ?? 0;
 
   return {

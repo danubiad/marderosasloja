@@ -57,10 +57,10 @@ const campo = "w-full rounded-md border border-linha px-4 py-3.5 text-lg outline
 export function TelaFinalizar({ disponibilidade }: { disponibilidade: Disponibilidade }) {
   const router = useRouter();
   const { base, revendedora } = useLoja();
-  const formasEntrega = entregasDisponiveis(Boolean(revendedora));
   const { itens, carregado, cupom, observacao, limpar } = useCarrinho();
   const [etapa, setEtapa] = useState<Etapa>("identificacao");
   const [dados, setDados] = useState<Dados>(vazio);
+  const formasEntrega = entregasDisponiveis(Boolean(revendedora), dados.uf);
   const [entregaId, setEntregaId] = useState(formasEntrega[0]?.id ?? "");
   const [erro, setErro] = useState("");
   const [buscandoCep, setBuscandoCep] = useState(false);
@@ -69,6 +69,7 @@ export function TelaFinalizar({ disponibilidade }: { disponibilidade: Disponibil
   const resumo = calcularResumo(itens, {
     codigoCupom: cupom,
     entregaId,
+    uf: dados.uf,
     revendedora: revendedora ? { margem: revendedora.margem } : undefined,
     disponibilidade,
   });
