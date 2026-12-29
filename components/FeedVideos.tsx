@@ -121,7 +121,7 @@ export function FeedVideos({ itens }: { itens: ItemFeed[] }) {
         >
           <IconeCarrinho />
           {pecasCarrinho > 0 && (
-            <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-dourado-escuro px-1 text-xs font-bold text-white">
+            <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-dourado px-1 text-xs font-bold text-texto">
               {pecasCarrinho}
             </span>
           )}
@@ -184,7 +184,7 @@ function PainelAdicionar({ produto, onFechar }: { produto: Produto; onFechar: ()
 
         <div className="mt-4 grid gap-2">
           {pecas > 0 && (
-            <Link href={`${base}/carrinho`} className="rounded-md bg-dourado-escuro px-4 py-3 text-center text-lg font-bold text-white">
+            <Link href={`${base}/carrinho`} className="rounded-md bg-dourado px-4 py-3 text-center text-lg font-bold text-texto">
               Ver carrinho
             </Link>
           )}

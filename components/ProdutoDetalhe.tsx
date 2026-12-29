@@ -236,7 +236,7 @@ export function ProdutoDetalhe({ produto }: { produto: Produto }) {
           {pecas > 0 && (
             <Link
               href={`${base}/carrinho`}
-              className="flex items-center justify-center gap-2 rounded-md bg-dourado-escuro px-4 py-3.5 text-lg font-bold text-white"
+              className="flex items-center justify-center gap-2 rounded-md bg-dourado px-4 py-3.5 text-lg font-bold text-texto"
             >
               Ver carrinho
             </Link>

@@ -71,7 +71,7 @@ export function Cabecalho({ voltar, titulo, semCarrinho, children }: Props) {
           >
             <IconeCarrinho />
             {pecas > 0 && (
-              <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-dourado-escuro px-1 text-xs font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-dourado px-1 text-xs font-bold text-texto">
                 {pecas}
               </span>
             )}

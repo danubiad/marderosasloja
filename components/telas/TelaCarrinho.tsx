@@ -216,7 +216,7 @@ function BarraPedidoMinimo({ subtotal, pecas }: { subtotal: number; pecas: numbe
       </p>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-linha">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${atingiu ? "bg-sucesso" : "bg-dourado-escuro"}`}
+          className={`h-full rounded-full transition-all duration-500 ${atingiu ? "bg-sucesso" : "bg-dourado"}`}
           style={{ width: `${Math.round(progresso * 100)}%` }}
         />
       </div>

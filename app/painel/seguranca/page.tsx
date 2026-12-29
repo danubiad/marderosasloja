@@ -58,7 +58,7 @@ export default async function Seguranca() {
             <div className="mt-1 grid gap-3 text-sm">
               <p>Desligado. Com ele ligado, quem descobrir a sua senha ainda não entra: precisa do código que só aparece no seu celular.</p>
               <form action={iniciarAuthenticator}>
-                <button type="submit" className="rounded-md bg-dourado-escuro px-4 py-2.5 font-semibold text-white">
+                <button type="submit" className="rounded-md bg-dourado px-4 py-2.5 font-semibold text-texto">
                   Ligar o Google Authenticator
                 </button>
               </form>

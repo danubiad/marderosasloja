@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
+/* Rosa pop desde 29/12/2026 (antes era dourado; os nomes ficaram). "dourado" = rosa da marca, sempre com letra escura em cima;
+   "dourado-escuro" = rosa forte, só para textos e detalhes. */
 @theme inline {
   --color-texto: #1a1a1a;
   --color-suave: #6b6b6b;
-  --color-linha: #e5e1da;
-  --color-fundo: #f3f1ed;
-  --color-creme: #fbf8f3;
-  --color-dourado: #c9a55a;
-  --color-dourado-escuro: #a07c30;
-  --color-dourado-claro: #e8d5a3;
+  --color-linha: #eadfe7;
+  --color-fundo: #f6f0f4;
+  --color-creme: #fdf5fb;
+  --color-dourado: #e3a0d2;
+  --color-dourado-escuro: #a23a87;
+  --color-dourado-claro: #f3d3ea;
   --color-promo: #c0392b;
   --color-sucesso: #1e8e3e;
   --font-sans: var(--font-geist-sans);

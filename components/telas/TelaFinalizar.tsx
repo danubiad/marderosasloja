@@ -189,7 +189,7 @@ export function TelaFinalizar({ disponibilidade }: { disponibilidade: Disponibil
             <li
               key={e}
               className={`h-1.5 flex-1 rounded-full ${
-                i <= Object.keys(titulos).indexOf(etapa) ? "bg-dourado-escuro" : "bg-linha"
+                i <= Object.keys(titulos).indexOf(etapa) ? "bg-dourado" : "bg-linha"
               }`}
             />
           ))}

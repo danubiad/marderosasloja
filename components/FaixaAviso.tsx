@@ -20,7 +20,7 @@ export function FaixaAviso() {
   ));
 
   return (
-    <div className={`overflow-hidden ${black ? "bg-black" : "bg-dourado-escuro"} text-sm font-semibold uppercase tracking-wide text-white`}>
+    <div className={`overflow-hidden ${black ? "bg-black text-white" : "bg-dourado text-texto"} text-sm font-semibold uppercase tracking-wide`}>
       <div className="flex w-max animate-[letreiro_28s_linear_infinite] py-2 motion-reduce:animate-none">
         {repeticoes}
         {repeticoes}

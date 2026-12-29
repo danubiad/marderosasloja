@@ -31,7 +31,7 @@ export function BotaoLinkSenha({ usuario, destaque }: { usuario: string; destaqu
         type="button"
         onClick={mandar}
         disabled={gerando}
-        className={`rounded-md px-3 py-2 text-sm font-semibold disabled:opacity-50 ${destaque ? "bg-dourado-escuro text-white" : "border border-linha"}`}
+        className={`rounded-md px-3 py-2 text-sm font-semibold disabled:opacity-50 ${destaque ? "bg-dourado text-texto" : "border border-linha"}`}
       >
         {gerando ? "Gerando..." : "Mandar link de senha nova"}
       </button>

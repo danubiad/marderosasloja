@@ -176,7 +176,7 @@ export default async function Painel({ searchParams }: PageProps<"/painel">) {
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link
                       href={`/painel/pedido/${p.id}`}
-                      className="rounded-md bg-dourado-escuro px-3 py-2 text-sm font-semibold text-white"
+                      className="rounded-md bg-dourado px-3 py-2 text-sm font-semibold text-texto"
                     >
                       Conferir pedido (✓ / ✕)
                     </Link>

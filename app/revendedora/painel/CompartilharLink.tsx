@@ -20,7 +20,7 @@ export function CompartilharLink({ caminho, nome }: { caminho: string; nome: str
   }
 
   return (
-    <button type="button" onClick={compartilhar} className="rounded-md bg-dourado-escuro px-4 py-2.5 font-semibold text-white">
+    <button type="button" onClick={compartilhar} className="rounded-md bg-dourado px-4 py-2.5 font-semibold text-texto">
       {copiado ? "Link copiado!" : "Compartilhar meu catálogo"}
     </button>
   );

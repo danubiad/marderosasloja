@@ -102,7 +102,7 @@ export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
           {banners.map((b, i) => (
             <span
               key={b.capa}
-              className={`size-2.5 rounded-full border border-white ${i === atual ? "bg-dourado-escuro" : "bg-white/70"}`}
+              className={`size-2.5 rounded-full border border-white ${i === atual ? "bg-dourado" : "bg-white/70"}`}
             />
           ))}
         </div>
