@@ -8,7 +8,7 @@ import { banners, grupoClientes } from "@/lib/config";
 
 /**
  * Banners do topo, em foto ou vídeo (sem som). No celular é um carrossel: a foto passa para a próxima depois de 5 segundos
- * e o vídeo, quando acaba. No computador aparecem lado a lado. Só toca o vídeo que está na tela.
+ * e o vídeo, quando acaba. No computador aparecem três por vez. Só toca o vídeo que está na tela.
  * Embaixo, o convite para o grupo de clientes no WhatsApp (só no catálogo da loja, não no das revendedoras).
  */
 export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
@@ -36,12 +36,13 @@ export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
   // Banner de foto: passa para o próximo depois de 5 segundos (o de vídeo passa quando o vídeo acaba)
   useEffect(() => {
     if (banners[atual]?.video) return;
-    const id = setTimeout(() => {
+    const id = setInterval(() => {
       const el = trilho.current;
       if (!el || el.scrollWidth <= el.clientWidth + 1) return;
-      el.scrollTo({ left: ((atual + 1) % banners.length) * el.clientWidth, behavior: "smooth" });
+      const fim = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      el.scrollTo({ left: fim ? 0 : el.scrollLeft + el.clientWidth, behavior: "smooth" });
     }, 5000);
-    return () => clearTimeout(id);
+    return () => clearInterval(id);
   }, [atual]);
 
   function acabou(v: HTMLVideoElement, i: number) {
@@ -62,18 +63,18 @@ export function Banners({ soGrupo = false }: { soGrupo?: boolean }) {
     <>
       {/* soGrupo: na Black Friday só fica o banner da Black (pedido da dona, 27/11/2026), sem estes */}
       {!soGrupo && (
-      <section className="relative">
+      <section className="relative md:mx-auto md:max-w-5xl md:px-4 md:pt-4">
         <div
           ref={trilho}
           onScroll={(e) => setAtual(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] md:mx-auto md:max-w-5xl md:gap-3 md:overflow-visible md:px-4 md:pt-4"
+          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] md:gap-3"
         >
           {banners.map((b, i) => (
             <Link
               key={b.capa}
               href={`${base}/produto/${b.produto}`}
               aria-label={b.alt}
-              className="relative aspect-[4/5] w-full shrink-0 snap-center overflow-hidden md:w-auto md:flex-1 md:rounded-lg"
+              className="relative aspect-[4/5] w-full shrink-0 snap-start overflow-hidden md:w-[calc((100%-1.5rem)/3)] md:rounded-lg"
             >
               {b.video ? (
                 <video

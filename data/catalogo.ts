@@ -4775,9 +4775,9 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 54.90,
     novidade: true,
-    fotos: ["/produtos/cropet-luna/7.webp","/produtos/cropet-luna/17.webp","/produtos/cropet-luna/9.webp","/produtos/cropet-luna/13.webp","/produtos/cropet-luna/14.webp","/produtos/cropet-luna/1.webp","/produtos/cropet-luna/2.webp","/produtos/cropet-luna/3.webp","/produtos/cropet-luna/4.webp","/produtos/cropet-luna/5.webp","/produtos/cropet-luna/6.webp","/produtos/cropet-luna/8.webp","/produtos/cropet-luna/10.webp","/produtos/cropet-luna/11.webp","/produtos/cropet-luna/12.webp","/produtos/cropet-luna/15.webp","/produtos/cropet-luna/16.webp"],
+    fotos: ["/produtos/cropet-luna/7.webp","/produtos/cropet-luna/18.webp","/produtos/cropet-luna/9.webp","/produtos/cropet-luna/13.webp","/produtos/cropet-luna/14.webp","/produtos/cropet-luna/1.webp","/produtos/cropet-luna/2.webp","/produtos/cropet-luna/3.webp","/produtos/cropet-luna/4.webp","/produtos/cropet-luna/5.webp","/produtos/cropet-luna/6.webp","/produtos/cropet-luna/8.webp","/produtos/cropet-luna/10.webp","/produtos/cropet-luna/11.webp","/produtos/cropet-luna/12.webp","/produtos/cropet-luna/15.webp","/produtos/cropet-luna/16.webp"],
     cores: [
-      { nome: "Vermelho", hex: "#cd191b", foto: "/produtos/cropet-luna/17.webp", amostra: "/produtos/amostras/cropet-luna-vermelho.webp" },
+      { nome: "Vermelho", hex: "#cd191b", foto: "/produtos/cropet-luna/18.webp", amostra: "/produtos/amostras/cropet-luna-vermelho.webp" },
       { nome: "Marrom", hex: "#71322f", foto: "/produtos/cropet-luna/7.webp", amostra: "/produtos/amostras/cropet-luna-marrom.webp" },
       { nome: "Preto", hex: "#34282e", foto: "/produtos/cropet-luna/9.webp", amostra: "/produtos/amostras/cropet-luna-preto.webp" },
       { nome: "Branco", hex: "#bcb4c3", foto: "/produtos/cropet-luna/13.webp", amostra: "/produtos/amostras/cropet-luna-branco.webp" },

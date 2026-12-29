@@ -51,9 +51,13 @@ export const perfil = {
  * Desde 01/12/2026 só fotos (pedido da dona; os vídeos de 13/11 saíram).
  */
 export const banners: { capa: string; produto: string; alt: string; video?: string }[] = [
-  { capa: "/banners/camisola-kaily-vermelho.webp", produto: "camisola-kaily", alt: "Camisola Kaily vermelha" },
-  { capa: "/banners/camisola-kiria-preto.webp", produto: "camisola-kiria", alt: "Camisola Kíria preta" },
-  { capa: "/banners/conjunto-kaily-branco.webp", produto: "conjunto-kaily", alt: "Conjunto Kaily branco" },
+  { capa: "/banners/cropet-luna-vermelho.webp", produto: "cropet-luna", alt: "Cropet Luna vermelho" },
+  { capa: "/banners/cropet-luna-verde-agua.webp", produto: "cropet-luna", alt: "Cropet Luna verde água" },
+  { capa: "/banners/cropet-luna-branco.webp", produto: "cropet-luna", alt: "Cropet Luna branco" },
+  { capa: "/banners/conjunto-ysla-rosa.webp", produto: "conjunto-ysla", alt: "Conjunto Ysla rosa" },
+  { capa: "/banners/cropet-luna-preto.webp", produto: "cropet-luna", alt: "Cropet Luna preto" },
+  { capa: "/banners/cropet-luna-marrom.webp", produto: "cropet-luna", alt: "Cropet Luna marrom" },
+  { capa: "/banners/conjunto-ysla-preto.webp", produto: "conjunto-ysla", alt: "Conjunto Ysla preto" },
 ];
 
 /** Grupo de clientes no WhatsApp: convite embaixo dos banners (só no catálogo da loja). */
