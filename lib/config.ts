@@ -35,7 +35,7 @@ export const textoPedidoMinimo = `Pedido mínimo R$ ${pedidoMinimo.toFixed(2).re
 export const perfil = {
   usuario: "marderosasloja",
   nome: "Mar de Rosas Lingerie | Moda Íntima",
-  foto: "/logo/perfil.webp",
+  foto: "/logo/perfil-rosa.webp",
   categoria: "Loja de roupas femininas",
   bio: ["Somos de Itaguari Goiás", "Lingerie no atacado desde 2010", "Enviamos pra todo Brasil e exterior"],
   instagram: "https://www.instagram.com/marderosasloja/",
