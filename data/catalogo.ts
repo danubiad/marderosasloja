@@ -4623,7 +4623,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-ana/7.webp","/produtos/conjunto-ana/1.webp","/produtos/conjunto-ana/4.webp","/produtos/conjunto-ana/5.webp","/produtos/conjunto-ana/6.webp","/produtos/conjunto-ana/2.webp","/produtos/conjunto-ana/3.webp"],
+    fotos: ["/produtos/conjunto-ana/1.webp","/produtos/conjunto-ana/7.webp","/produtos/conjunto-ana/4.webp","/produtos/conjunto-ana/5.webp","/produtos/conjunto-ana/6.webp","/produtos/conjunto-ana/2.webp","/produtos/conjunto-ana/3.webp"],
     cores: [
       { nome: "Rosa com Vermelho", hex: "#d47077", foto: "/produtos/conjunto-ana/7.webp", amostra: "/produtos/amostras/conjunto-ana-rosa-com-vermelho.webp" },
       { nome: "Rosa com Pink", hex: "#c07f89", foto: "/produtos/conjunto-ana/1.webp", amostra: "/produtos/amostras/conjunto-ana-rosa-com-pink.webp" },
@@ -4643,7 +4643,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-amanda/2.webp","/produtos/conjunto-amanda/1.webp","/produtos/conjunto-amanda/3.webp","/produtos/conjunto-amanda/4.webp"],
+    fotos: ["/produtos/conjunto-amanda/4.webp","/produtos/conjunto-amanda/2.webp","/produtos/conjunto-amanda/1.webp","/produtos/conjunto-amanda/3.webp"],
     cores: [
       { nome: "Vermelho", hex: "#5d0609", foto: "/produtos/conjunto-amanda/2.webp", amostra: "/produtos/amostras/conjunto-amanda-vermelho.webp" },
       { nome: "Marsala", hex: "#5a1015", foto: "/produtos/conjunto-amanda/1.webp", amostra: "/produtos/amostras/conjunto-amanda-marsala.webp" },
@@ -4662,7 +4662,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-ster/2.webp","/produtos/conjunto-ster/1.webp","/produtos/conjunto-ster/3.webp","/produtos/conjunto-ster/4.webp","/produtos/conjunto-ster/5.webp"],
+    fotos: ["/produtos/conjunto-ster/5.webp","/produtos/conjunto-ster/2.webp","/produtos/conjunto-ster/1.webp","/produtos/conjunto-ster/3.webp","/produtos/conjunto-ster/4.webp"],
     cores: [
       { nome: "Vermelho", hex: "#b81036", foto: "/produtos/conjunto-ster/2.webp", amostra: "/produtos/amostras/conjunto-ster-vermelho.webp" },
       { nome: "Preto", hex: "#111016", foto: "/produtos/conjunto-ster/1.webp", amostra: "/produtos/amostras/conjunto-ster-preto.webp" },
@@ -4682,7 +4682,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-mozy/7.webp","/produtos/conjunto-mozy/2.webp","/produtos/conjunto-mozy/3.webp","/produtos/conjunto-mozy/4.webp","/produtos/conjunto-mozy/5.webp","/produtos/conjunto-mozy/6.webp","/produtos/conjunto-mozy/1.webp"],
+    fotos: ["/produtos/conjunto-mozy/2.webp","/produtos/conjunto-mozy/7.webp","/produtos/conjunto-mozy/3.webp","/produtos/conjunto-mozy/4.webp","/produtos/conjunto-mozy/5.webp","/produtos/conjunto-mozy/6.webp","/produtos/conjunto-mozy/1.webp"],
     cores: [
       { nome: "Vermelho", hex: "#830623", foto: "/produtos/conjunto-mozy/7.webp", amostra: "/produtos/amostras/conjunto-mozy-vermelho.webp" },
       { nome: "Preto", hex: "#16161c", foto: "/produtos/conjunto-mozy/2.webp", amostra: "/produtos/amostras/conjunto-mozy-preto.webp" },
@@ -4703,7 +4703,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-grazy/1.webp","/produtos/conjunto-grazy/3.webp","/produtos/conjunto-grazy/4.webp","/produtos/conjunto-grazy/5.webp","/produtos/conjunto-grazy/6.webp","/produtos/conjunto-grazy/7.webp","/produtos/conjunto-grazy/2.webp"],
+    fotos: ["/produtos/conjunto-grazy/4.webp","/produtos/conjunto-grazy/1.webp","/produtos/conjunto-grazy/3.webp","/produtos/conjunto-grazy/5.webp","/produtos/conjunto-grazy/6.webp","/produtos/conjunto-grazy/7.webp","/produtos/conjunto-grazy/2.webp"],
     cores: [
       { nome: "Vermelho", hex: "#b5092e", foto: "/produtos/conjunto-grazy/1.webp", amostra: "/produtos/amostras/conjunto-grazy-vermelho.webp" },
       { nome: "Preto", hex: "#1b1b22", foto: "/produtos/conjunto-grazy/3.webp", amostra: "/produtos/amostras/conjunto-grazy-preto.webp" },
@@ -4724,7 +4724,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-sophy/3.webp","/produtos/conjunto-sophy/4.webp","/produtos/conjunto-sophy/2.webp","/produtos/conjunto-sophy/5.webp","/produtos/conjunto-sophy/6.webp","/produtos/conjunto-sophy/1.webp"],
+    fotos: ["/produtos/conjunto-sophy/6.webp","/produtos/conjunto-sophy/3.webp","/produtos/conjunto-sophy/4.webp","/produtos/conjunto-sophy/2.webp","/produtos/conjunto-sophy/5.webp","/produtos/conjunto-sophy/1.webp"],
     cores: [
       { nome: "Vermelho", hex: "#b6273c", foto: "/produtos/conjunto-sophy/3.webp", amostra: "/produtos/amostras/conjunto-sophy-vermelho.webp" },
       { nome: "Preto", hex: "#1e1d21", foto: "/produtos/conjunto-sophy/4.webp", amostra: "/produtos/amostras/conjunto-sophy-preto.webp" },
@@ -4745,7 +4745,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-meiry/6.webp","/produtos/conjunto-meiry/5.webp","/produtos/conjunto-meiry/2.webp","/produtos/conjunto-meiry/1.webp","/produtos/conjunto-meiry/3.webp","/produtos/conjunto-meiry/4.webp"],
+    fotos: ["/produtos/conjunto-meiry/4.webp","/produtos/conjunto-meiry/6.webp","/produtos/conjunto-meiry/5.webp","/produtos/conjunto-meiry/2.webp","/produtos/conjunto-meiry/1.webp","/produtos/conjunto-meiry/3.webp"],
     cores: [
       { nome: "Vermelho", hex: "#950723", foto: "/produtos/conjunto-meiry/6.webp", amostra: "/produtos/amostras/conjunto-meiry-vermelho.webp" },
       { nome: "Preto", hex: "#202127", foto: "/produtos/conjunto-meiry/5.webp", amostra: "/produtos/amostras/conjunto-meiry-preto.webp" },
@@ -4805,7 +4805,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-luiza/1.webp","/produtos/conjunto-luiza/2.webp","/produtos/conjunto-luiza/3.webp","/produtos/conjunto-luiza/4.webp","/produtos/conjunto-luiza/5.webp","/produtos/conjunto-luiza/6.webp","/produtos/conjunto-luiza/7.webp","/produtos/conjunto-luiza/8.webp"],
+    fotos: ["/produtos/conjunto-luiza/6.webp","/produtos/conjunto-luiza/1.webp","/produtos/conjunto-luiza/2.webp","/produtos/conjunto-luiza/3.webp","/produtos/conjunto-luiza/4.webp","/produtos/conjunto-luiza/5.webp","/produtos/conjunto-luiza/7.webp","/produtos/conjunto-luiza/8.webp"],
     cores: [
       { nome: "Vermelho com Preto", hex: "#650e11", foto: "/produtos/conjunto-luiza/1.webp", amostra: "/produtos/amostras/conjunto-luiza-vermelho-com-preto.webp" },
       { nome: "Preto com Vermelho", hex: "#391114", foto: "/produtos/conjunto-luiza/2.webp", amostra: "/produtos/amostras/conjunto-luiza-preto-com-vermelho.webp" },
@@ -4827,7 +4827,7 @@ export const catalogo: Produto[] = [
     categorias: ["Conjuntos"],
     preco: 47.90,
     novidade: true,
-    fotos: ["/produtos/conjunto-lory/1.webp","/produtos/conjunto-lory/2.webp","/produtos/conjunto-lory/3.webp","/produtos/conjunto-lory/4.webp"],
+    fotos: ["/produtos/conjunto-lory/3.webp","/produtos/conjunto-lory/1.webp","/produtos/conjunto-lory/2.webp","/produtos/conjunto-lory/4.webp"],
     cores: [
       { nome: "Vermelho", hex: "#8c1318", foto: "/produtos/conjunto-lory/1.webp", amostra: "/produtos/amostras/conjunto-lory-vermelho.webp" },
       { nome: "Preto", hex: "#131218", foto: "/produtos/conjunto-lory/2.webp", amostra: "/produtos/amostras/conjunto-lory-preto.webp" },
