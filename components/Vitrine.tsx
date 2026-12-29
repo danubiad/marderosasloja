@@ -30,14 +30,18 @@ export function Vitrine({ produtos, categorias, maisPedidos = [] }: Props) {
   const [busca, setBusca] = useState("");
   const [menu, setMenu] = useState<"categorias" | "preco" | null>(null);
 
-  // Ordem de "Mais recentes": 1º o top 10 mais pedidos da semana (só os que estão no catálogo), na Black os que têm preto,
-  // depois as novidades, depois o resto
+  // Ordem de "Mais recentes": 1º as novidades que chegaram nos últimos 15 dias (pedido da dona, 29/12/2026), depois o top 10 mais pedidos da semana (só os que estão no catálogo), na Black os que têm preto,
+  // depois as outras novidades, depois o resto
   const top = useMemo(() => {
     const ativos = new Set(produtos.map((p) => p.id));
     return new Map(maisPedidos.filter((id) => ativos.has(id)).slice(0, 10).map((id, i) => [id, i]));
   }, [produtos, maisPedidos]);
 
+  // Dia (AAAA-MM-DD) a partir do qual uma novidade conta como recém-chegada
+  const [corteRecentes] = useState(() => new Date(Date.now() - 15 * 86_400_000).toISOString().slice(0, 10));
+
   const lista = useMemo(() => {
+    const recente = (p: Produto) => !!p.novidade && p.criadoEm >= corteRecentes;
     const termo = busca.trim().toLowerCase();
     const filtrados = produtos.filter(
       (p) =>
@@ -50,6 +54,8 @@ export function Vitrine({ produtos, categorias, maisPedidos = [] }: Props) {
       if (ordem === "menor") return a.preco - b.preco;
       if (ordem === "maior") return b.preco - a.preco;
       if (ordem === "nome") return a.nome.localeCompare(b.nome, "pt-BR");
+      if (recente(a) !== recente(b)) return recente(a) ? -1 : 1;
+      if (recente(a) && a.criadoEm !== b.criadoEm) return b.criadoEm.localeCompare(a.criadoEm);
       const ta = top.get(a.id) ?? 99;
       const tb = top.get(b.id) ?? 99;
       if (ta !== tb) return ta - tb;
@@ -58,7 +64,7 @@ export function Vitrine({ produtos, categorias, maisPedidos = [] }: Props) {
       if (!!a.novidade !== !!b.novidade) return a.novidade ? -1 : 1;
       return b.criadoEm.localeCompare(a.criadoEm);
     });
-  }, [produtos, categoria, ordem, novidades, promocoes, busca, top]);
+  }, [produtos, categoria, ordem, novidades, promocoes, busca, top, corteRecentes]);
 
   const chip = (ativo: boolean) =>
     `flex shrink-0 items-center gap-2 rounded-md px-4 py-2 text-sm transition ${

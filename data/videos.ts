@@ -449,5 +449,37 @@ export const videosPorProduto: Record<string, Video[]> = {
       "src": "/videos/cropet-fio-regulavel/3.mp4",
       "capa": "/videos/cropet-fio-regulavel/3.webp"
     }
+  ],
+  "camisola-kassiany": [
+    {
+      "src": "/videos/camisola-kassiany/1.mp4",
+      "capa": "/videos/camisola-kassiany/1.webp"
+    }
+  ],
+  "cropet-luna": [
+    {
+      "src": "/videos/cropet-luna/1.mp4",
+      "capa": "/videos/cropet-luna/1.webp"
+    },
+    {
+      "src": "/videos/cropet-luna/2.mp4",
+      "capa": "/videos/cropet-luna/2.webp"
+    },
+    {
+      "src": "/videos/cropet-luna/3.mp4",
+      "capa": "/videos/cropet-luna/3.webp"
+    },
+    {
+      "src": "/videos/cropet-luna/4.mp4",
+      "capa": "/videos/cropet-luna/4.webp"
+    },
+    {
+      "src": "/videos/cropet-luna/5.mp4",
+      "capa": "/videos/cropet-luna/5.webp"
+    },
+    {
+      "src": "/videos/cropet-luna/6.mp4",
+      "capa": "/videos/cropet-luna/6.webp"
+    }
   ]
 };
