@@ -4699,9 +4699,10 @@ export const catalogo: Produto[] = [
     slug: "conjunto-grazy",
     referencia: "MR-228",
     nome: "Conjunto Grazy",
-    descricao: "Conjunto com sutiã de bojo em renda bicolor + calcinha com laterais de renda.",
-    categorias: ["Conjuntos"],
+    descricao: "Conjunto com sutiã de bojo em renda bicolor + calcinha com laterais de renda. Do P ao GG e também no 48 e 50.",
+    categorias: ["Conjuntos", "Plus Size"],
     preco: 47.90,
+    precosTamanho: { "48": 54.90, "50": 54.90 },
     novidade: true,
     fotos: ["/produtos/conjunto-grazy/4.webp","/produtos/conjunto-grazy/1.webp","/produtos/conjunto-grazy/3.webp","/produtos/conjunto-grazy/5.webp","/produtos/conjunto-grazy/6.webp","/produtos/conjunto-grazy/7.webp","/produtos/conjunto-grazy/2.webp"],
     cores: [
@@ -4712,7 +4713,7 @@ export const catalogo: Produto[] = [
       { nome: "Azul Marinho", hex: "#232b4a", foto: "/produtos/conjunto-grazy/6.webp", amostra: "/produtos/amostras/conjunto-grazy-azul-marinho.webp" },
       { nome: "Rosê", hex: "#a26a62", foto: "/produtos/conjunto-grazy/7.webp", amostra: "/produtos/amostras/conjunto-grazy-rose.webp" },
     ],
-    tamanhos: TAMANHOS_PADRAO,
+    tamanhos: ["P", "M", "G", "GG", "48", "50"],
     criadoEm: "2026-12-29",
   },
   {
