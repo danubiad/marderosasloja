@@ -46,7 +46,7 @@ export function Cabecalho({ voltar, titulo, semCarrinho, children }: Props) {
             {revendedora ? (
               <MarcaRevendedora r={revendedora} />
             ) : (
-              <Image src="/logo/logo-rosa.webp" alt="Mar de Rosas Lingerie" width={486} height={330} className="h-14 w-auto rounded-lg" priority />
+              <Image src="/logo/flor-rosa.webp" alt="Mar de Rosas Lingerie" width={480} height={320} className="h-14 w-auto rounded-lg" priority />
             )}
           </Link>
         )}
